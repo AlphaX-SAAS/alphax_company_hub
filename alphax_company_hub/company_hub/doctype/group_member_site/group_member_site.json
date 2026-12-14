@@ -1,0 +1,198 @@
+{
+ "actions": [],
+ "autoname": "field:site_label",
+ "creation": "2026-12-13 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "site_label",
+  "site_url",
+  "enabled",
+  "column_break_1",
+  "parent_company",
+  "status",
+  "sso_enabled",
+  "auth_section",
+  "api_key",
+  "api_secret",
+  "column_break_2",
+  "oauth_client",
+  "remote_version",
+  "sync_section",
+  "last_sync",
+  "snapshot_from",
+  "snapshot_to",
+  "column_break_3",
+  "last_error",
+  "companies_section",
+  "companies",
+  "snapshot_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "site_label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Site Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "site_url",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Site URL",
+   "options": "URL",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "The companies of this site appear under this company in the Group Overview.",
+   "fieldname": "parent_company",
+   "fieldtype": "Link",
+   "label": "Parent Company (on this hub)",
+   "options": "Company"
+  },
+  {
+   "default": "Not Connected",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Not Connected\nConnected\nError",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sso_enabled",
+   "fieldtype": "Check",
+   "label": "Single Sign-On Configured",
+   "read_only": 1
+  },
+  {
+   "fieldname": "auth_section",
+   "fieldtype": "Section Break",
+   "label": "Link Key (from the member site)"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Data",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "api_secret",
+   "fieldtype": "Password",
+   "label": "API Secret"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "oauth_client",
+   "fieldtype": "Link",
+   "label": "OAuth Client",
+   "options": "OAuth Client",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remote_version",
+   "fieldtype": "Data",
+   "label": "Remote Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sync_section",
+   "fieldtype": "Section Break",
+   "label": "Sync"
+  },
+  {
+   "fieldname": "last_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Sync",
+   "read_only": 1
+  },
+  {
+   "fieldname": "snapshot_from",
+   "fieldtype": "Date",
+   "label": "Snapshot From",
+   "read_only": 1
+  },
+  {
+   "fieldname": "snapshot_to",
+   "fieldtype": "Date",
+   "label": "Snapshot To",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "companies_section",
+   "fieldtype": "Section Break",
+   "label": "Companies on this Site"
+  },
+  {
+   "fieldname": "companies",
+   "fieldtype": "Table",
+   "label": "Companies",
+   "options": "Group Member Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "snapshot_json",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Snapshot",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Company Hub",
+ "name": "Group Member Site",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Company Hub Group Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "site_label",
+ "track_changes": 1
+}

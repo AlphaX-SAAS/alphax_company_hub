@@ -6,7 +6,7 @@ app_description = (
 )
 app_email = "info@neotec.ai"
 app_license = "Proprietary"
-app_version = "1.0.0"
+app_version = "1.1.0"
 
 required_apps = ["frappe/erpnext"]
 
@@ -39,4 +39,8 @@ doc_events = {
 	"User": {
 		"on_trash": "alphax_company_hub.events.on_user_trash",
 	},
+}
+
+scheduler_events = {
+	"hourly": ["alphax_company_hub.federation.hub.scheduled_sync"],
 }

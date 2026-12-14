@@ -22,14 +22,19 @@ def seed():
 
 
 def _ensure_role():
-	if not frappe.db.exists("Role", GROUP_ROLE):
-		frappe.get_doc(
-			{"doctype": "Role", "role_name": GROUP_ROLE, "desk_access": 1, "is_custom": 0}
-		).insert(ignore_permissions=True)
+	from alphax_company_hub.federation.common import LINK_ROLE
+
+	for role, desk in ((GROUP_ROLE, 1), (LINK_ROLE, 0)):
+		if not frappe.db.exists("Role", role):
+			frappe.get_doc(
+				{"doctype": "Role", "role_name": role, "desk_access": desk, "is_custom": 0}
+			).insert(ignore_permissions=True)
 
 
 def _ensure_settings():
 	s = frappe.get_single(SETTINGS)
+	if not s.deployment_mode:
+		s.db_set("deployment_mode", "Single Site")
 	if s.get("seeded"):
 		return
 	s.enabled = 1

@@ -4,7 +4,7 @@
 
 AlphaX Company Hub is a separate Frappe app for ERPNext **v15 and v16**. It adds a company switcher to the desk, defaults every new transaction to the selected company, shows each company only the workspaces mapped to it, and enforces data isolation server-side with standard ERPNext User Permissions. It makes no changes to Frappe or ERPNext core.
 
-Version 1.0.0 · Neotec Integrated Solutions · Proprietary
+Version 1.1.0 · Neotec Integrated Solutions · Proprietary
 
 ---
 
@@ -22,6 +22,33 @@ Version 1.0.0 · Neotec Integrated Solutions · Proprietary
 | Wrong-company guard | When a new desk document's Company differs from the active company, Company Hub can warn (the default), block, or do nothing. Imports, API calls, background jobs and group managers are never affected. |
 | Admin helper | **Company User Access** holds one record per user. Use the **Grant Company Access** bulk dialog to grant companies to many users at once. **Re-apply User Permissions for All Users** in Settings re-runs enforcement. |
 | Bilingual | Arabic translations are included (`translations/ar.csv`). |
+
+## Two deployment models
+
+| | **Single Site** (default) | **Hub + Member sites** |
+|---|---|---|
+| Where companies live | All in one database | Each company (or set of companies) on its own site |
+| Login | One login | One login through the hub (OAuth single sign-on) |
+| Switching | Company dropdown | Company dropdown, plus a *Group sites* list that opens other sites already signed in |
+| Isolation | User Permissions | Separate databases, plus User Permissions inside each site if it has several companies |
+| Group view | Live from the ledger | Hub merges member snapshots (hourly, or live on demand) under the parent company |
+| User setup | Company User Access | Company User Access on the hub also provisions users and roles on member sites |
+
+Both can be mixed: a member site with several companies still uses every single-site feature internally.
+
+### Setting up a multi-site group
+1. **Every site**: install the app.
+2. **Member site** → Company Hub Settings: set *Deployment Mode = Member* and a site name, then click **Generate Link Key** and copy the URL, key and secret.
+3. **Hub site** → Company Hub Settings: set *Deployment Mode = Hub* and a site name.
+4. **Hub** → *Group Member Site* → New: paste the member URL, key and secret, and pick the parent company. Then use **Actions → Test Connection → Set up Single Sign-On → Sync Now**.
+5. **Hub** → *Company User Access*: add **Member Sites** and **Roles on Member Sites** for each user. They are created on those sites automatically.
+6. Users now see *Group sites* in the switcher. Opening one signs them in through the hub.
+
+Security notes:
+- The link user on a member can only call Company Hub's link endpoints: ping, snapshot, provision user, configure SSO and receive the directory.
+- Provisioning can only add ordinary roles. Privileged roles are refused on the member side.
+- Member logins are set to *Deny sign-ups*, so only provisioned users can sign in through the hub.
+- Rotate a link key by clicking **Generate Link Key** again, then updating the hub record.
 
 ## Architecture: upgrade-safe by design
 

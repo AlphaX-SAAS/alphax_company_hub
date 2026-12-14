@@ -22,7 +22,10 @@ class CompanyUserAccess(Document):
 		if self.group_manager:
 			return
 		if self.enabled and not self.companies:
-			frappe.throw(_("Allow at least one company, or tick Group Manager."))
+			from alphax_company_hub.federation.common import is_hub
+
+			if not (is_hub() and self.member_sites):
+				frappe.throw(_("Allow at least one company, or tick Group Manager."))
 		if self.default_company and self.default_company not in seen:
 			self.append("companies", {"company": self.default_company})
 		if not self.default_company and self.companies:
@@ -31,6 +34,12 @@ class CompanyUserAccess(Document):
 	def on_update(self):
 		reset_memo()
 		frappe.clear_document_cache(self.doctype, self.name)
+		from alphax_company_hub.federation.common import is_hub
+
+		if is_hub() and (self.member_sites or self.provisioned_sites):
+			from alphax_company_hub.federation.hub import enqueue_provisioning
+
+			enqueue_provisioning(self.user)
 		if not self.enabled:
 			return
 		result = sync_user_permissions(self.user)

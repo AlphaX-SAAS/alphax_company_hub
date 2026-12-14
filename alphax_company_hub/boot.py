@@ -126,6 +126,7 @@ def get_hub_context(user: str | None = None) -> dict:
 	return {
 		"enabled": 1,
 		"version": __version__,
+		**get_group_sites(user),
 		"active": active,
 		"is_group_view": int(active == GROUP),
 		"group_key": GROUP,
@@ -138,3 +139,35 @@ def get_hub_context(user: str | None = None) -> dict:
 		"isolation_mode": (s and s.isolation_mode) or "Allowed Companies",
 		"is_admin": int("System Manager" in frappe.get_roles(user)),
 	}
+
+
+def get_group_sites(user: str) -> dict:
+	"""Other sites of the group this user may open (multi-site deployments only)."""
+	import json
+
+	from alphax_company_hub.federation.common import mode, site_label
+
+	m = mode()
+	out = {"deployment_mode": m, "site_label": site_label(), "sites": [], "current_site": None}
+	try:
+		if m == "Hub":
+			from alphax_company_hub.federation.hub import get_user_sites
+
+			out["sites"] = get_user_sites(user)
+			out["current_site"] = "__hub__"
+		elif m == "Member":
+			s = get_settings()
+			directory = json.loads((s and s.group_directory) or "{}")
+			allowed = set((directory.get("users") or {}).get(user) or [])
+			here = frappe.utils.get_url().rstrip("/")
+			sites = []
+			for site in directory.get("sites") or []:
+				is_here = (site.get("url") or "").rstrip("/") == here
+				if site.get("name") in allowed or is_here:
+					sites.append(site)
+					if is_here:
+						out["current_site"] = site.get("name")
+			out["sites"] = sites if len(sites) > 1 else []
+	except Exception:
+		frappe.log_error(title="Company Hub: group sites")
+	return out

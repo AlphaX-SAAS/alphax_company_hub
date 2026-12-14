@@ -61,7 +61,7 @@ class TestCompanyHub(_Base):
 			u.append("roles", {"role": "Accounts User"})
 			u.append("roles", {"role": "Projects User"})
 			u.insert(ignore_permissions=True)
-		_settings(enabled=1, isolation_mode="Allowed Companies", mismatch_guard="Warn",
+		_settings(enabled=1, deployment_mode="Single Site", isolation_mode="Allowed Companies", mismatch_guard="Warn",
 				  unmapped_company_behaviour="Show All Workspaces", system_managers_are_group=1)
 		if frappe.db.exists("Company User Access", USER):
 			frappe.delete_doc("Company User Access", USER, force=True)
@@ -278,3 +278,32 @@ class TestCompanyHub(_Base):
 			names = {p["name"] for p in boot.allowed_workspaces}
 			self.assertNotIn("Selling", names)
 			self.assertIn("Projects", names)
+
+	def test_12_snapshot_respects_company_hierarchy(self):
+		"""Parent + subsidiaries form one consolidated group block; parent row stays own-books."""
+		frappe.set_user("Administrator")
+		frappe.db.set_value("Company", self.A, "is_group", 1)
+		frappe.db.set_value("Company", self.B, "parent_company", self.A)
+		frappe.db.set_value("Company", self.C, "parent_company", self.A)
+		from alphax_company_hub.consolidated import get_snapshot
+
+		snap = get_snapshot(companies=[self.A, self.B, self.C])
+		self.assertEqual(len(snap["groups"]), 1)
+		g = snap["groups"][0]
+		self.assertEqual(g["group"], self.A)
+		self.assertEqual(g["subsidiaries"], 2)
+		self.assertEqual(set(g["members"]), {self.A, self.B, self.C})
+		# all three sit under one parent -> no separate "all companies" block (it would duplicate the group)
+		self.assertEqual(snap["totals"], [])
+		rows = {r["company"]: r for r in snap["rows"]}
+		self.assertEqual(rows[self.A]["is_parent"], 1)
+		self.assertEqual(rows[self.B]["parent_company"], self.A)
+		self.assertEqual(rows[self.B]["level"], 1)
+		for k in ("receivable", "payable", "cash", "expense"):
+			self.assertAlmostEqual(g[k], sum(rows[n][k] for n in g["members"]), places=2)
+
+		from alphax_company_hub.company_hub.report.company_hub_group_snapshot.company_hub_group_snapshot import execute
+
+		_cols, data = execute({"companies": [self.A, self.B, self.C]})
+		self.assertEqual(len(data), 4)  # group row + parent + 2 subsidiaries
+		self.assertTrue(data[0]["bold"])

@@ -13,6 +13,11 @@
   "access_section",
   "companies",
   "default_company",
+  "sites_section",
+  "member_sites",
+  "site_roles",
+  "provisioned_sites",
+  "site_sync_summary",
   "sync_section",
   "last_synced",
   "sync_summary"
@@ -72,6 +77,38 @@
    "fieldtype": "Link",
    "label": "Default Company",
    "options": "Company"
+  },
+  {
+   "collapsible": 1,
+   "description": "Member sites this user can open from the switcher. The user is created there with the roles below and signs in through this hub.",
+   "fieldname": "sites_section",
+   "fieldtype": "Section Break",
+   "label": "Group Sites (Hub mode)"
+  },
+  {
+   "fieldname": "member_sites",
+   "fieldtype": "Table MultiSelect",
+   "label": "Member Sites",
+   "options": "Company Hub Site Item"
+  },
+  {
+   "fieldname": "site_roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Roles on Member Sites",
+   "options": "Company Hub Role Item"
+  },
+  {
+   "fieldname": "provisioned_sites",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Provisioned Sites",
+   "read_only": 1
+  },
+  {
+   "fieldname": "site_sync_summary",
+   "fieldtype": "Small Text",
+   "label": "Last Site Provisioning",
+   "read_only": 1
   },
   {
    "collapsible": 1,

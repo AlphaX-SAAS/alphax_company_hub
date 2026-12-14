@@ -19,7 +19,18 @@
   "hide_for_workspace_managers",
   "show_switcher_when_single",
   "tools_section",
-  "resync_button"
+  "resync_button",
+  "group_section",
+  "deployment_mode",
+  "site_label",
+  "column_break_grp",
+  "link_key_button",
+  "member_section",
+  "hub_url",
+  "hub_label",
+  "column_break_mem",
+  "directory_synced_on",
+  "group_directory"
  ],
  "fields": [
   {
@@ -115,6 +126,71 @@
    "fieldname": "resync_button",
    "fieldtype": "Button",
    "label": "Re-apply User Permissions for All Users"
+  },
+  {
+   "fieldname": "group_section",
+   "fieldtype": "Section Break",
+   "label": "Multi-Site Group"
+  },
+  {
+   "default": "Single Site",
+   "description": "Single Site: all group companies live in this database. Hub: this is the parent company's site and other companies run on their own sites. Member: this site belongs to a group whose hub is another site.",
+   "fieldname": "deployment_mode",
+   "fieldtype": "Select",
+   "label": "Deployment Mode",
+   "options": "Single Site\nHub\nMember"
+  },
+  {
+   "depends_on": "eval:doc.deployment_mode!='Single Site'",
+   "fieldname": "site_label",
+   "fieldtype": "Data",
+   "label": "This Site's Name in the Group"
+  },
+  {
+   "fieldname": "column_break_grp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.deployment_mode!='Single Site'",
+   "description": "Creates a dedicated user with only the Company Hub Link role and shows its API key once. Member sites: enter this key on the hub's Group Member Site record.",
+   "fieldname": "link_key_button",
+   "fieldtype": "Button",
+   "label": "Generate Link Key"
+  },
+  {
+   "depends_on": "eval:doc.deployment_mode=='Member'",
+   "fieldname": "member_section",
+   "fieldtype": "Section Break",
+   "label": "Hub Connection"
+  },
+  {
+   "fieldname": "hub_url",
+   "fieldtype": "Data",
+   "label": "Hub URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hub_label",
+   "fieldtype": "Data",
+   "label": "Hub Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_mem",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "directory_synced_on",
+   "fieldtype": "Datetime",
+   "label": "Directory Received",
+   "read_only": 1
+  },
+  {
+   "fieldname": "group_directory",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Group Directory",
+   "read_only": 1
   }
  ],
  "issingle": 1,

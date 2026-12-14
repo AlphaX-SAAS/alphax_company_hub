@@ -21,7 +21,7 @@
 		const c = H.ctx();
 		if (!H.enabled()) return false;
 		const n = (c.companies || []).length;
-		return n > 1 || c.is_group_user || (n === 1 && c.show_when_single);
+		return n > 1 || c.is_group_user || (n === 1 && c.show_when_single) || (c.sites || []).length > 1;
 	};
 
 	const esc = (s) => frappe.utils.escape_html(s == null ? "" : String(s));
@@ -68,6 +68,20 @@
 			   </button>`
 			: "";
 
+		const sites = (c.sites || []).length > 1
+			? `<div class="chub-sep"></div><div class="chub-menu-title">${__("Group sites")}</div>
+			   ${c.sites
+					.map((st) => {
+						const here = st.name === c.current_site;
+						return `<button type="button" class="chub-site ${here ? "active" : ""}" data-url="${esc(here ? "" : st.open_url)}">
+							<i class="chub-site-ico">${here ? "●" : "↗"}</i>
+							<span class="chub-item-label">${esc(st.label)}</span>
+							${st.is_hub ? `<span class="chub-abbr">${__("Hub")}</span>` : ""}
+						</button>`;
+					})
+					.join("")}`
+			: "";
+
 		const admin = c.is_admin
 			? `<div class="chub-sep"></div>
 			   <button type="button" class="chub-link" data-route='["List","Company User Access"]'>${__("Manage Company Access")}</button>
@@ -83,7 +97,7 @@
 		return `<div id="${ROOT_ID}" class="chub-root" dir="${is_rtl() ? "rtl" : "ltr"}">
 			<button type="button" class="chub-toggle" aria-haspopup="true" aria-expanded="false" title="${esc(__("Switch company"))}">
 				<span class="chub-dot" style="background:${esc(H.company_color(active))}"></span>
-				<span class="chub-current">${esc(H.company_label(active))}</span>
+				<span class="chub-current">${esc(H.company_label(active))}${(c.sites || []).length > 1 && c.site_label ? ` <span class="chub-site-tag">· ${esc(c.site_label)}</span>` : ""}</span>
 				<svg class="chub-caret" width="10" height="10" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
 			</button>
 			<div class="chub-menu" role="menu">
@@ -91,6 +105,7 @@
 				${search}
 				<div class="chub-list">${items}</div>
 				${group}
+				${sites}
 				${admin}
 			</div>
 		</div>`;
@@ -140,6 +155,12 @@
 			close();
 			if (company && company !== H.ctx().active) H.switch_to(company);
 		});
+		$el.on("click", ".chub-site", function (e) {
+			e.preventDefault();
+			const url = $(this).attr("data-url");
+			close();
+			if (url) H.open_site(url);
+		});
 		$el.on("click", ".chub-link", function (e) {
 			e.preventDefault();
 			close();
@@ -186,6 +207,8 @@
 	};
 
 	H.reload = () => window.location.reload();
+	// another site of the group: its sso_start endpoint signs the user in through the hub
+	H.open_site = (url) => window.location.assign(url);
 
 	H.open_landing = function () {
 		let target = null;
