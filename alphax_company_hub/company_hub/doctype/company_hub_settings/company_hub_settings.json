@@ -1,0 +1,145 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "seeded",
+  "isolation_section",
+  "isolation_mode",
+  "mismatch_guard",
+  "column_break_iso",
+  "system_managers_are_group",
+  "group_default_company",
+  "workspace_section",
+  "unmapped_company_behaviour",
+  "always_visible",
+  "column_break_ws",
+  "hide_for_workspace_managers",
+  "show_switcher_when_single",
+  "tools_section",
+  "resync_button"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable Company Hub"
+  },
+  {
+   "fieldname": "seeded",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Seeded",
+   "read_only": 1
+  },
+  {
+   "fieldname": "isolation_section",
+   "fieldtype": "Section Break",
+   "label": "Data Isolation"
+  },
+  {
+   "default": "Allowed Companies",
+   "description": "Allowed Companies: users see records of every company granted to them (classic multi-company). Active Company Only: User Permissions are narrowed to the company selected in the switcher, so reports, search and links show that company only.",
+   "fieldname": "isolation_mode",
+   "fieldtype": "Select",
+   "label": "Isolation Mode",
+   "options": "Allowed Companies\nActive Company Only"
+  },
+  {
+   "default": "Warn",
+   "description": "When a user saves a new desk document whose Company differs from the active company.",
+   "fieldname": "mismatch_guard",
+   "fieldtype": "Select",
+   "label": "Wrong-Company Guard",
+   "options": "Off\nWarn\nBlock"
+  },
+  {
+   "fieldname": "column_break_iso",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "system_managers_are_group",
+   "fieldtype": "Check",
+   "label": "Treat System Managers as Group Managers"
+  },
+  {
+   "description": "New transactions default to this company while a group manager is in the consolidated view.",
+   "fieldname": "group_default_company",
+   "fieldtype": "Link",
+   "label": "Default Company in Group View",
+   "options": "Company"
+  },
+  {
+   "fieldname": "workspace_section",
+   "fieldtype": "Section Break",
+   "label": "Workspace Visibility"
+  },
+  {
+   "default": "Show All Workspaces",
+   "fieldname": "unmapped_company_behaviour",
+   "fieldtype": "Select",
+   "label": "Companies Without a Mapping",
+   "options": "Show All Workspaces\nShow Only Always-Visible"
+  },
+  {
+   "fieldname": "always_visible",
+   "fieldtype": "Table MultiSelect",
+   "label": "Always-Visible Workspaces",
+   "options": "Company Hub Workspace Item"
+  },
+  {
+   "fieldname": "column_break_ws",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Workspace Managers bypass the server-side sidebar filter in Frappe. Tick to hide unmapped workspaces for them in the browser as well.",
+   "fieldname": "hide_for_workspace_managers",
+   "fieldtype": "Check",
+   "label": "Also Hide for Workspace Managers"
+  },
+  {
+   "fieldname": "show_switcher_when_single",
+   "fieldtype": "Check",
+   "label": "Show Switcher for Single-Company Users"
+  },
+  {
+   "fieldname": "tools_section",
+   "fieldtype": "Section Break",
+   "label": "Tools"
+  },
+  {
+   "fieldname": "resync_button",
+   "fieldtype": "Button",
+   "label": "Re-apply User Permissions for All Users"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Company Hub",
+ "name": "Company Hub Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 0,
+   "role": "System Manager",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "autoname": "field:company",
+ "creation": "2026-12-13 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "enabled",
+  "column_break_1",
+  "landing_workspace",
+  "badge_color",
+  "visibility_section",
+  "workspaces",
+  "modules",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Opened right after switching to this company.",
+   "fieldname": "landing_workspace",
+   "fieldtype": "Link",
+   "label": "Landing Workspace",
+   "options": "Workspace"
+  },
+  {
+   "fieldname": "badge_color",
+   "fieldtype": "Color",
+   "label": "Badge Colour"
+  },
+  {
+   "fieldname": "visibility_section",
+   "fieldtype": "Section Break",
+   "label": "What this company shows"
+  },
+  {
+   "fieldname": "workspaces",
+   "fieldtype": "Table MultiSelect",
+   "label": "Workspaces",
+   "options": "Company Hub Workspace Item"
+  },
+  {
+   "description": "Every workspace that belongs to one of these modules is shown as well.",
+   "fieldname": "modules",
+   "fieldtype": "Table MultiSelect",
+   "label": "Modules",
+   "options": "Company Hub Module Item"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Company Hub",
+ "name": "Company Workspace Map",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Company Hub Group Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "company",
+ "track_changes": 1
+}

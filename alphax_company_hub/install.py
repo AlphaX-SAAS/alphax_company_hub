@@ -1,0 +1,53 @@
+"""Idempotent seeders - safe to run on every migrate."""
+
+import frappe
+
+from alphax_company_hub.hub import ACTIVE_KEY, GROUP_ROLE, SETTINGS, clear_visibility_cache
+
+DEFAULT_ALWAYS_VISIBLE = ("Home", "Tools", "Settings", "Users")
+
+
+def after_install():
+	seed()
+
+
+def after_migrate():
+	seed()
+
+
+def seed():
+	_ensure_role()
+	_ensure_settings()
+	clear_visibility_cache()
+
+
+def _ensure_role():
+	if not frappe.db.exists("Role", GROUP_ROLE):
+		frappe.get_doc(
+			{"doctype": "Role", "role_name": GROUP_ROLE, "desk_access": 1, "is_custom": 0}
+		).insert(ignore_permissions=True)
+
+
+def _ensure_settings():
+	s = frappe.get_single(SETTINGS)
+	if s.get("seeded"):
+		return
+	s.enabled = 1
+	s.isolation_mode = s.isolation_mode or "Allowed Companies"
+	s.mismatch_guard = s.mismatch_guard or "Warn"
+	s.unmapped_company_behaviour = s.unmapped_company_behaviour or "Show All Workspaces"
+	s.system_managers_are_group = 1
+	if not s.always_visible:
+		for ws in DEFAULT_ALWAYS_VISIBLE:
+			if frappe.db.exists("Workspace", ws):
+				s.append("always_visible", {"workspace": ws})
+	s.seeded = 1
+	s.flags.ignore_permissions = True
+	s.save(ignore_permissions=True)
+
+
+def before_uninstall():
+	"""Leave the site clean: drop Company Hub's own user defaults. User Permissions are kept on
+	purpose - removing them would silently widen data access for restricted users."""
+	frappe.db.delete("DefaultValue", {"defkey": ACTIVE_KEY})
+	frappe.clear_cache()

@@ -1,0 +1,65 @@
+/* AlphaX Company Hub */
+.chub-root { position: relative; display: inline-flex; align-items: center; font-size: var(--text-sm, 13px); }
+.chub-toggle {
+	display: inline-flex; align-items: center; gap: 6px; max-width: 260px;
+	padding: 4px 10px; border-radius: var(--border-radius-full, 999px);
+	border: 1px solid var(--border-color, #d1d8dd); background: var(--control-bg, #f4f5f6);
+	color: var(--text-color, #1f272e); font-weight: 500; cursor: pointer; line-height: 1.4;
+}
+.chub-toggle:hover, .chub-root.open .chub-toggle { background: var(--fg-hover-color, #eceef0); }
+.chub-current { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chub-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; display: inline-block; }
+.chub-caret { flex: 0 0 auto; opacity: .6; }
+.chub-menu {
+	display: none; position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 1050;
+	min-width: 260px; max-width: 340px; padding: 6px; border-radius: var(--border-radius-md, 8px);
+	background: var(--card-bg, #fff); border: 1px solid var(--border-color, #d1d8dd);
+	box-shadow: var(--shadow-lg, 0 10px 30px rgba(0,0,0,.12));
+}
+.chub-root.open .chub-menu { display: block; }
+.chub-menu-title { padding: 4px 8px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted, #6c7680); }
+.chub-search { margin: 0 4px 6px; width: calc(100% - 8px); }
+.chub-list { max-height: 320px; overflow-y: auto; }
+.chub-item, .chub-link {
+	display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: 0; background: none;
+	border-radius: var(--border-radius-sm, 6px); color: var(--text-color, #1f272e); text-align: start; cursor: pointer;
+}
+.chub-item:hover, .chub-link:hover { background: var(--fg-hover-color, #f0f2f4); text-decoration: none; }
+.chub-item.active { font-weight: 600; }
+.chub-item-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chub-abbr { font-size: 11px; color: var(--text-muted, #6c7680); }
+.chub-check { color: var(--green-600, #2f9d58); }
+.chub-link { color: var(--text-muted, #6c7680); font-size: 12px; }
+.chub-sep { height: 1px; margin: 6px 4px; background: var(--border-color, #e2e6e9); }
+
+/* v15 navbar */
+.chub-nav-item { display: flex; align-items: center; margin-inline-end: 8px; }
+.chub-v15 .chub-menu { inset-inline-start: auto; inset-inline-end: 0; }
+
+/* v16 sidebar */
+.chub-v16 { display: flex; width: 100%; padding: 4px 8px 8px; }
+.chub-v16 .chub-toggle { width: 100%; max-width: none; justify-content: flex-start; border-radius: var(--border-radius-md, 8px); }
+.chub-v16 .chub-caret { margin-inline-start: auto; }
+.chub-v16 .chub-menu { width: calc(100% - 16px); min-width: 220px; inset-inline-start: 8px; }
+.body-sidebar-container:not(.expanded) .chub-v16 .chub-current,
+.body-sidebar-container:not(.expanded) .chub-v16 .chub-caret { display: none; }
+
+/* fallback */
+.chub-floating { position: fixed; top: 10px; inset-inline-end: 160px; z-index: 1040; }
+
+/* workspace filtering */
+.chub-hidden { display: none !important; }
+
+/* group view accent */
+html.chub-group-view .chub-toggle { border-color: var(--purple-500, #7c3aed); }
+
+/* group overview page */
+.chub-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 12px; }
+.chub-card { border: 1px solid var(--border-color, #e2e6e9); border-radius: var(--border-radius-md, 8px); padding: 14px 16px; background: var(--card-bg, #fff); }
+.chub-card h5 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14px; }
+.chub-kv { display: flex; justify-content: space-between; padding: 3px 0; font-size: 13px; border-bottom: 1px dashed var(--border-color, #eef0f2); }
+.chub-kv:last-child { border-bottom: 0; }
+.chub-kv span:first-child { color: var(--text-muted, #6c7680); }
+.chub-kv .neg { color: var(--red-600, #e03636); }
+.chub-total { border-color: var(--purple-300, #c4b5fd); background: var(--purple-50, #faf5ff); }
+.chub-switch-btn { margin-top: 10px; }
