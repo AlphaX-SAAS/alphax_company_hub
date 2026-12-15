@@ -20,6 +20,9 @@
   "show_switcher_when_single",
   "tools_section",
   "resync_button",
+  "dimensions_section",
+  "dimensions",
+  "dimensions_seeded",
   "group_section",
   "deployment_mode",
   "site_label",
@@ -126,6 +129,25 @@
    "fieldname": "resync_button",
    "fieldtype": "Button",
    "label": "Re-apply User Permissions for All Users"
+  },
+  {
+   "description": "Besides Company, users can pick a working Cost Center, Branch, Department, Project or accounting dimension from the switcher - one value, several, or all.",
+   "fieldname": "dimensions_section",
+   "fieldtype": "Section Break",
+   "label": "Working Context Dimensions"
+  },
+  {
+   "fieldname": "dimensions",
+   "fieldtype": "Table",
+   "label": "Dimensions",
+   "options": "Company Hub Dimension"
+  },
+  {
+   "fieldname": "dimensions_seeded",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Dimensions Seeded",
+   "read_only": 1
   },
   {
    "fieldname": "group_section",

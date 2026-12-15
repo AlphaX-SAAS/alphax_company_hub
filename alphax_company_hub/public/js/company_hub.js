@@ -21,7 +21,13 @@
 		const c = H.ctx();
 		if (!H.enabled()) return false;
 		const n = (c.companies || []).length;
-		return n > 1 || c.is_group_user || (n === 1 && c.show_when_single) || (c.sites || []).length > 1;
+		return (
+			n > 1 ||
+			c.is_group_user ||
+			(n === 1 && c.show_when_single) ||
+			(c.sites || []).length > 1 ||
+			H.switcher_dims().length > 0
+		);
 	};
 
 	const esc = (s) => frappe.utils.escape_html(s == null ? "" : String(s));
@@ -33,6 +39,14 @@
 		if (name === c.group_key) return __("All Companies");
 		const row = (c.companies || []).find((r) => r.name === name) || {};
 		return (is_rtl() && row.name_ar) || name;
+	};
+
+	H.switcher_dims = () => ((H.ctx() || {}).dimensions || []).filter((d) => d.show_in_switcher);
+
+	H.dim_summary = (d) => {
+		if (d.mode === "All" || !(d.values || []).length) return __("All");
+		if (d.mode === "Single" || d.values.length === 1) return d.values[0];
+		return __("{0} selected", [d.values.length]);
 	};
 
 	H.company_color = (name) => {
@@ -66,6 +80,18 @@
 					<span class="chub-item-label">${__("All Companies (Group View)")}</span>
 					${c.is_group_view ? `<span class="chub-check">✓</span>` : ""}
 			   </button>`
+			: "";
+
+		const dims = H.switcher_dims().length
+			? `<div class="chub-sep"></div><div class="chub-menu-title">${__("Working context")}</div>
+			   ${H.switcher_dims()
+					.map(
+						(d) => `<button type="button" class="chub-dim" data-dim="${esc(d.dimension)}">
+							<span class="chub-dim-label">${esc(__(d.label))}</span>
+							<span class="chub-dim-value ${d.mode === "All" ? "muted" : ""}">${esc(H.dim_summary(d))}</span>
+						</button>`
+					)
+					.join("")}`
 			: "";
 
 		const sites = (c.sites || []).length > 1
@@ -105,6 +131,7 @@
 				${search}
 				<div class="chub-list">${items}</div>
 				${group}
+				${dims}
 				${sites}
 				${admin}
 			</div>
@@ -154,6 +181,11 @@
 			const company = $(this).attr("data-company");
 			close();
 			if (company && company !== H.ctx().active) H.switch_to(company);
+		});
+		$el.on("click", ".chub-dim", function (e) {
+			e.preventDefault();
+			close();
+			H.pick_dimension($(this).attr("data-dim"));
 		});
 		$el.on("click", ".chub-site", function (e) {
 			e.preventDefault();
@@ -207,6 +239,72 @@
 	};
 
 	H.reload = () => window.location.reload();
+
+	// ------------------------------------------------------------------ working-context dimensions
+
+	H.pick_dimension = function (dimension) {
+		const d = (H.ctx().dimensions || []).find((x) => x.dimension === dimension);
+		if (!d) return;
+		const options = (txt) =>
+			frappe
+				.call({ method: "alphax_company_hub.dimensions.get_options", args: { dimension, txt }, type: "GET" })
+				.then((r) => r.message || []);
+		const dlg = new frappe.ui.Dialog({
+			title: __("Working {0}", [__(d.label)]),
+			fields: [
+				{
+					fieldname: "mode",
+					fieldtype: "Select",
+					label: __("Mode"),
+					options: d.modes.map((m) => ({ value: m, label: __(m) })),
+					default: d.mode,
+					reqd: 1,
+					description: __("Single: one value, used as the default on new documents. Multiple: several values, the first is the default. All: no default."),
+				},
+				{
+					fieldname: "single",
+					fieldtype: "Link",
+					options: d.dimension,
+					label: __(d.label),
+					depends_on: "eval:doc.mode==='Single'",
+					default: d.mode === "Single" ? (d.values || [])[0] : "",
+					get_query: () => ({
+						query: "alphax_company_hub.dimensions.link_query",
+						filters: { dimension: d.dimension },
+					}),
+				},
+				{
+					fieldname: "multiple",
+					fieldtype: "MultiSelectList",
+					label: __(d.label),
+					depends_on: "eval:doc.mode==='Multiple'",
+					default: d.mode === "Multiple" ? d.values : [],
+					get_data: (txt) => options(txt),
+				},
+			],
+			primary_action_label: __("Apply"),
+			primary_action(v) {
+				const values = v.mode === "Single" ? (v.single ? [v.single] : []) : v.mode === "Multiple" ? v.multiple || [] : [];
+				if (v.mode !== "All" && !values.length) {
+					frappe.msgprint(__("Pick at least one {0}.", [__(d.label)]));
+					return;
+				}
+				frappe
+					.call({
+						method: "alphax_company_hub.dimensions.set_dimension",
+						type: "POST",
+						args: { dimension, mode: v.mode, values: JSON.stringify(values) },
+						freeze: true,
+					})
+					.then(() => {
+						dlg.hide();
+						H.reload();
+					});
+			},
+		});
+		dlg.show();
+		H._last_dialog = dlg;
+	};
 	// another site of the group: its sso_start endpoint signs the user in through the hub
 	H.open_site = (url) => window.location.assign(url);
 
@@ -279,6 +377,22 @@
 				"orange"
 			);
 		}
+	});
+
+	$(document).on("form-refresh", function (e, frm) {
+		if (!H.enabled() || !frm || !frm.doc || !frm.is_new()) return;
+		(H.ctx().dimensions || []).forEach((d) => {
+			if (d.mode === "All" || !(d.values || []).length) return;
+			Object.values(frm.fields_dict || {}).forEach((f) => {
+				const df = f.df || {};
+				if (df.fieldtype !== "Link" || df.options !== d.dimension || df.read_only || df.hidden) return;
+				const key = "__chub_dim_" + df.fieldname;
+				if (!frm.doc[df.fieldname] && !frm[key]) {
+					frm[key] = true;
+					frm.set_value(df.fieldname, d.values[0]);
+				}
+			});
+		});
 	});
 
 	// ------------------------------------------------------------------ boot

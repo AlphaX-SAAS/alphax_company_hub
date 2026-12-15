@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0 - 2026-12-15
+Working-context dimensions: Cost Center, Branch, Department, Project, and every ERPNext accounting dimension.
+- Company Hub Settings → **Working Context Dimensions**: per dimension, choose which modes users may pick (Single / Multiple / All), the default mode, whether it defaults on new transactions, and whether it is enforced with User Permissions
+- Seeded on migrate: Cost Center, Branch and Department enabled; Project and accounting dimensions added but disabled
+- Switcher gains a **Working context** section; each row opens a picker (mode + value(s))
+  - Single: one value, the default on new documents (header and item rows)
+  - Multiple: several values, the first is the default
+  - All: no default
+- Company-bound dimensions (Cost Center, Department, Project) list only values of the active company and are reset when the company is switched. Branch-like dimensions keep their selection
+- Group (non-postable) values are excluded; disabled values are excluded
+- **Enforce** (optional, per dimension): User Permissions follow the selection for managed users. "All" means all of the values allowed on the user's access record
+- Company User Access → **Dimension Access**: optionally limit which values a user may pick
+- A dimension is shown only to users who can link it in ERPNext (select or read permission), e.g. Branch for HR roles
+- Tests: 9 new dimension tests (27 total), on v15 and v16
+
 ## 1.1.0 - 2026-12-14
 Multi-site groups (one database per company), alongside the existing single-site mode.
 - New setting **Deployment Mode**: Single Site (unchanged behaviour), Hub, or Member

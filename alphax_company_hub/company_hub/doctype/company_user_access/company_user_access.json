@@ -13,6 +13,8 @@
   "access_section",
   "companies",
   "default_company",
+  "dimension_section",
+  "dimension_values",
   "sites_section",
   "member_sites",
   "site_roles",
@@ -77,6 +79,19 @@
    "fieldtype": "Link",
    "label": "Default Company",
    "options": "Company"
+  },
+  {
+   "collapsible": 1,
+   "description": "Optional. Limit which Cost Centers, Branches, Departments etc. this user may pick. A dimension with no rows here is unrestricted.",
+   "fieldname": "dimension_section",
+   "fieldtype": "Section Break",
+   "label": "Dimension Access"
+  },
+  {
+   "fieldname": "dimension_values",
+   "fieldtype": "Table",
+   "label": "Allowed Dimension Values",
+   "options": "Company User Dimension Value"
   },
   {
    "collapsible": 1,

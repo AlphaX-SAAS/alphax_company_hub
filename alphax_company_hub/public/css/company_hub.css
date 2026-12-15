@@ -76,3 +76,9 @@ html.chub-group-view .chub-toggle { border-color: var(--purple-500, #7c3aed); }
 .chub-site-ico { font-style: normal; width: 10px; color: var(--text-muted, #6c7680); }
 .chub-site-tag { color: var(--text-muted, #6c7680); font-weight: 400; }
 .chub-site-badge { font-size: 11px; color: var(--purple-600, #6d28d9); }
+.chub-dim { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 6px 8px;
+	border: 0; background: none; border-radius: var(--border-radius-sm, 6px); color: var(--text-color, #1f272e); cursor: pointer; text-align: start; }
+.chub-dim:hover { background: var(--fg-hover-color, #f0f2f4); }
+.chub-dim-label { color: var(--text-muted, #6c7680); font-size: 12px; white-space: nowrap; }
+.chub-dim-value { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
+.chub-dim-value.muted { color: var(--text-muted, #6c7680); font-weight: 400; }

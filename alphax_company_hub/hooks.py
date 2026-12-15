@@ -6,7 +6,7 @@ app_description = (
 )
 app_email = "info@neotec.ai"
 app_license = "Proprietary"
-app_version = "1.1.0"
+app_version = "1.2.0"
 
 required_apps = ["frappe/erpnext"]
 

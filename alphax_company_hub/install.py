@@ -33,6 +33,14 @@ def _ensure_role():
 
 def _ensure_settings():
 	s = frappe.get_single(SETTINGS)
+	if not s.get("dimensions_seeded"):
+		from alphax_company_hub.dimensions import seed_dimensions
+
+		seed_dimensions(s)
+		s.dimensions_seeded = 1
+		s.flags.ignore_permissions = True
+		s.save(ignore_permissions=True)
+		s = frappe.get_single(SETTINGS)
 	if not s.deployment_mode:
 		s.db_set("deployment_mode", "Single Site")
 	if s.get("seeded"):

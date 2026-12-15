@@ -127,6 +127,7 @@ def get_hub_context(user: str | None = None) -> dict:
 		"enabled": 1,
 		"version": __version__,
 		**get_group_sites(user),
+		"dimensions": _dimension_states(user),
 		"active": active,
 		"is_group_view": int(active == GROUP),
 		"group_key": GROUP,
@@ -171,3 +172,13 @@ def get_group_sites(user: str) -> dict:
 	except Exception:
 		frappe.log_error(title="Company Hub: group sites")
 	return out
+
+
+def _dimension_states(user):
+	try:
+		from alphax_company_hub.dimensions import get_all_states
+
+		return get_all_states(user)
+	except Exception:
+		frappe.log_error(title="Company Hub: dimension boot")
+		return []

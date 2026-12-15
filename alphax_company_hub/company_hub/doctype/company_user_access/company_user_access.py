@@ -12,6 +12,11 @@ class CompanyUserAccess(Document):
 	def validate(self):
 		if self.user in ("Administrator", "Guest"):
 			frappe.throw(_("Administrator and Guest cannot be managed by Company Hub."))
+		dims = set()
+		for r in self.get("dimension_values") or []:
+			if (r.dimension, r.value) in dims:
+				frappe.throw(_("Row {0}: {1} {2} is listed twice.").format(r.idx, r.dimension, r.value))
+			dims.add((r.dimension, r.value))
 		seen, rows = set(), []
 		for r in self.companies:
 			if r.company and r.company not in seen:
@@ -49,6 +54,9 @@ class CompanyUserAccess(Document):
 			result.get("default") or "-",
 		)
 		self.db_set({"last_synced": now_datetime(), "sync_summary": summary}, update_modified=False)
+		from alphax_company_hub.dimensions import sync_all_for_user
+
+		sync_all_for_user(self.user)
 
 	def on_trash(self):
 		release_user(self.user)

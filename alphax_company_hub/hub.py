@@ -198,6 +198,13 @@ def set_active_company(company: str, user: str | None = None) -> str:
 		_set_default_permission(user, txn_company)
 
 	reset_memo()
+	try:
+		from alphax_company_hub.dimensions import reconcile
+
+		reconcile(user, company_changed=True)
+	except Exception:
+		frappe.log_error(title="Company Hub: dimension reconcile after company switch failed")
+	reset_memo()
 	frappe.clear_cache(user=user)
 	return company
 

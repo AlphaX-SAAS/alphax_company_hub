@@ -1,0 +1,127 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "dimension",
+  "label",
+  "enabled",
+  "show_in_switcher",
+  "column_break_m",
+  "allow_single",
+  "allow_multiple",
+  "allow_all",
+  "default_mode",
+  "column_break_e",
+  "set_transaction_default",
+  "enforce",
+  "company_field"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "dimension",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Dimension",
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "show_in_switcher",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Show in Switcher"
+  },
+  {
+   "fieldname": "column_break_m",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "allow_single",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Allow Single"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "allow_multiple",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Allow Multiple"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "allow_all",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Allow All"
+  },
+  {
+   "default": "All",
+   "fieldname": "default_mode",
+   "fieldtype": "Select",
+   "label": "Default Mode",
+   "options": "All\nSingle\nMultiple"
+  },
+  {
+   "fieldname": "column_break_e",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Single: the chosen value. Multiple: the first chosen value. All: no default.",
+   "fieldname": "set_transaction_default",
+   "fieldtype": "Check",
+   "label": "Default on New Transactions"
+  },
+  {
+   "description": "Restrict records to the selected values server-side (managed users only). Applies to child-table rows too - test before enabling for Cost Center.",
+   "fieldname": "enforce",
+   "fieldtype": "Check",
+   "label": "Enforce with User Permissions"
+  },
+  {
+   "description": "Filled automatically when the dimension belongs to a company; values then follow the active company.",
+   "fieldname": "company_field",
+   "fieldtype": "Data",
+   "label": "Company Field",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Company Hub",
+ "name": "Company Hub Dimension",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

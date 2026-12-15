@@ -4,7 +4,7 @@
 
 AlphaX Company Hub is a separate Frappe app for ERPNext **v15 and v16**. It adds a company switcher to the desk, defaults every new transaction to the selected company, shows each company only the workspaces mapped to it, and enforces data isolation server-side with standard ERPNext User Permissions. It makes no changes to Frappe or ERPNext core.
 
-Version 1.1.0 · Neotec Integrated Solutions · Proprietary
+Version 1.2.0 · Neotec Integrated Solutions · Proprietary
 
 ---
 
@@ -22,6 +22,22 @@ Version 1.1.0 · Neotec Integrated Solutions · Proprietary
 | Wrong-company guard | When a new desk document's Company differs from the active company, Company Hub can warn (the default), block, or do nothing. Imports, API calls, background jobs and group managers are never affected. |
 | Admin helper | **Company User Access** holds one record per user. Use the **Grant Company Access** bulk dialog to grant companies to many users at once. **Re-apply User Permissions for All Users** in Settings re-runs enforcement. |
 | Bilingual | Arabic translations are included (`translations/ar.csv`). |
+
+## Working-context dimensions
+
+Besides Company, users can choose a working **Cost Center, Branch, Department, Project** or any **accounting dimension** from the switcher, in one of three modes:
+
+| Mode | What it means |
+|---|---|
+| **Single** | One value. New documents default to it, in both header and item rows. |
+| **Multiple** | Several values. The first is the default. With *Enforce*, records are limited to the set. |
+| **All** | No default. With *Enforce*, the user sees all values allowed on their access record. |
+
+- **Admin setup**: in Company Hub Settings → *Working Context Dimensions*, set the allowed modes, the default mode, whether the dimension defaults on new transactions, and whether it is enforced.
+- **Per-user limits**: Company User Access → *Dimension Access* lists the values a user may pick. A dimension with no rows there is unrestricted.
+- **Company-bound dimensions** (Cost Center, Department, Project) follow the active company and reset when it changes.
+- **Visibility**: users only see dimensions they can link in ERPNext. For example, Branch needs an HR role.
+- **Enforcement caution**: Frappe also applies User Permissions to item rows. Enforcing Cost Center therefore blocks saving a document whose items carry another cost center. Test this before enabling it for finance users.
 
 ## Two deployment models
 

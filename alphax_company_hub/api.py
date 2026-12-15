@@ -76,6 +76,9 @@ def resync_all():
 	"""Re-apply User Permissions for every managed user (e.g. after changing isolation mode)."""
 	_require_admin()
 	out = {}
+	from alphax_company_hub.dimensions import sync_all_for_user
+
 	for user in frappe.get_all(ACCESS, filters={"enabled": 1}, pluck="name"):
 		out[user] = sync_user_permissions(user)
+		sync_all_for_user(user)
 	return out
